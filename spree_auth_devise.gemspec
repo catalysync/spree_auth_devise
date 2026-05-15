@@ -30,7 +30,7 @@ Gem::Specification.new do |s|
   s.require_path = 'lib'
   s.requirements << 'none'
 
-  s.add_dependency 'devise', '~> 4.7'
+  s.add_dependency 'devise', '~> 5.0', '>= 5.0.3'
   s.add_dependency 'devise-encryptable', '0.2.0'
 
   spree_version = '>= 4.5.0'

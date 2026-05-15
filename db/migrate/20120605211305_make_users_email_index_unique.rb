@@ -1,6 +1,8 @@
-class MakeUsersEmailIndexUnique < SpreeExtension::Migration[4.2]
+class MakeUsersEmailIndexUnique < ActiveRecord::Migration[5.2]
   def up
-    add_index "spree_users", ["email"], name: "email_idx_unique", unique: true
+    unless index_exists?("spree_users", ["email"])
+      add_index "spree_users", ["email"], name: "email_idx_unique", unique: true
+    end
   end
 
   def down

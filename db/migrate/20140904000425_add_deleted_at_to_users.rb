@@ -1,6 +1,10 @@
-class AddDeletedAtToUsers < SpreeExtension::Migration[4.2]
+class AddDeletedAtToUsers < ActiveRecord::Migration[5.2]
   def change
-    add_column :spree_users, :deleted_at, :datetime
-    add_index :spree_users, :deleted_at
+    unless column_exists?(:spree_users, :deleted_at)
+      add_column :spree_users, :deleted_at, :datetime
+    end
+    unless index_exists?(:spree_users, :deleted_at)
+      add_index :spree_users, :deleted_at
+    end
   end
 end
